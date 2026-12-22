@@ -7,12 +7,20 @@
     "preview": "nuxt preview"
   },
   "devDependencies": {
-    "nuxt": "4.6.4"
+    "nuxt": "4.7.1"
   },
   "dependencies": {
     "@nuxt/image": "2.2.1",
     "@nuxtjs/sitemap": "^9.1.0",
     "bulma": "^1.0.4"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.12"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.21"
+    }
+  }
 }
