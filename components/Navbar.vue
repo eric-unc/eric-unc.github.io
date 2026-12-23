@@ -1,5 +1,5 @@
 <template>
-  <nav :class="['navbar', isDark ? 'is-dark' : 'is-info']" role="navigation" aria-label="main navigation">
+  <nav class="navbar site-nav" role="navigation" aria-label="main navigation">
     <div class="container">
       <div class="navbar-brand">
         <a href="/" class="navbar-item has-text-weight-bold">Eric Schneider</a>

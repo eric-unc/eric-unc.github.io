@@ -1,0 +1,140 @@
+/* Site theme, layered on top of Bulma (load order is set in nuxt.config.ts). */
+
+:root {
+  --site-width: 60rem;
+
+  --bulma-family-primary: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bulma-family-secondary: var(--bulma-family-primary);
+  --bulma-family-code: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Colors. Bulma repeats its variables under each theme selector, so do the same. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  /* Neutrals */
+  --bulma-scheme-h: 200;
+  --bulma-scheme-s: 12%;
+
+  /* One accent: "link" and "info" are both blue */
+  --bulma-link-h: 205deg;
+  --bulma-link-s: 65%;
+  --bulma-link-l: 36%;
+  --bulma-link-invert-l: 100%;
+  --bulma-info-h: 205deg;
+  --bulma-info-s: 65%;
+  --bulma-info-l: 36%;
+  --bulma-info-invert-l: 100%;
+
+  --bulma-code: var(--bulma-text-strong);
+}
+
+:root,
+[data-theme="light"] {
+  --site-accent: hsl(205, 65%, 36%);
+  --site-band: #4b9cd3; /* Carolina blue */
+  --site-band-text: #13294b;
+  --site-accent-hover: hsl(205, 70%, 24%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --site-accent: hsl(205, 65%, 68%);
+    --site-band: hsl(210, 55%, 22%);
+    --site-band-text: #fff;
+    --site-accent-hover: hsl(205, 75%, 80%);
+  }
+}
+
+/* Repeated after the media query so that an explicit choice beats the OS setting. */
+[data-theme="light"] {
+  --site-accent: hsl(205, 65%, 36%);
+  --site-band: #4b9cd3; /* Carolina blue */
+  --site-band-text: #13294b;
+  --site-accent-hover: hsl(205, 70%, 24%);
+}
+
+[data-theme="dark"] {
+  --site-accent: hsl(205, 65%, 68%);
+  --site-band: hsl(210, 55%, 22%);
+  --site-band-text: #fff;
+  --site-accent-hover: hsl(205, 75%, 80%);
+}
+
+/* Layout: the navbar, page headers, text and footer share one column. */
+.container {
+  /* Bulma sets widths per breakpoint with highly specific selectors. */
+  max-width: var(--site-width) !important;
+}
+
+.section {
+  padding-block: 2rem;
+}
+
+/* Text */
+.content,
+.section p {
+  line-height: 1.65;
+}
+
+.section .content {
+  font-size: 1.0625rem;
+}
+
+:root .title {
+  letter-spacing: -0.02em;
+}
+
+a:not(.button, .navbar-item) {
+  color: var(--site-accent);
+}
+
+a:not(.button, .navbar-item):hover {
+  color: var(--site-accent-hover);
+}
+
+/* Color band: the navbar and the page header read as one block. */
+.site-nav,
+.page-header {
+  background-color: var(--site-band);
+  color: var(--site-band-text);
+}
+
+.page-header .hero-body {
+  padding-block: 1.75rem 2.25rem;
+}
+
+.page-header .title,
+.page-header .subtitle {
+  color: var(--site-band-text);
+}
+
+.page-header .title {
+  font-size: 2.5rem;
+}
+
+/* Navbar */
+.site-nav .navbar-menu {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.site-nav .navbar-item,
+.site-nav .navbar-burger {
+  background-color: transparent;
+  color: var(--site-band-text);
+}
+
+.site-nav .navbar-item:hover {
+  background-color: rgb(255 255 255 / 12%);
+}
+
+.site-nav .navbar-item.is-active {
+  background-color: rgb(255 255 255 / 22%);
+  font-weight: 600;
+}
+
+/* Let long names wrap beside their tag instead of overflowing on phones. */
+.level.is-mobile > .level-left {
+  flex-shrink: 1;
+}

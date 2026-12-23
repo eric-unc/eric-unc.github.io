@@ -1,6 +1,6 @@
 <template>
   <div>
-    <section class="hero is-info is-bold">
+    <section class="hero page-header">
       <div class="hero-head">
         <Navbar />
       </div>

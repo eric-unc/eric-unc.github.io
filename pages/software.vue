@@ -1,6 +1,6 @@
 <template>
   <div>
-    <section class="hero is-info">
+    <section class="hero page-header">
 <div class="hero-body">
         <div class="container">
           <h1 class="title">Software</h1>
